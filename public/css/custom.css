@@ -1,0 +1,203 @@
+/* --- CSS NAVBAR BARU & ELEGAN --- */
+.navbar {
+    transition: background-color 0.4s ease-out, box-shadow 0.4s ease-out;
+    background-color: rgba(33, 37, 41, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+.navbar.scrolled {
+    background-color: #212529; /* Warna bg-dark solid */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.navbar-brand img {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.navbar-brand:hover img {
+    transform: rotate(-10deg) scale(1.1);
+}
+.navbar .nav-link {
+    position: relative;
+    transition: color 0.2s, background-color 0.2s; /* Menambahkan transisi untuk background */
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    color: rgba(255, 255, 255, 0.75);
+    border-radius: 0.375rem; /* Menambahkan sudut membulat untuk highlight */
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.1); /* Efek highlight baru */
+}
+.navbar .nav-link.active {
+    font-weight: 500;
+}
+
+/* --- CSS Panah Dropdown Elegan --- */
+.nav-link.dropdown-toggle::after {
+    content: '';
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin-left: 0.5em;
+    vertical-align: 0.25em;
+    border-top: 0.4em solid currentColor;
+    border-right: 0.4em solid transparent;
+    border-bottom: 0 solid transparent;
+    border-left: 0.4em solid transparent;
+    transition: transform 0.3s ease;
+}
+
+/* Rotasi panah saat dropdown terbuka */
+.dropdown-toggle[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+}
+/* --- AKHIR CSS NAVBAR --- */
+
+
+/* ==============================================
+   CSS DROPDOWN PROFILE (VERSI RAPI YANG BARU)
+  ==============================================
+*/
+.dropdown-menu {
+    border-radius: 0.75rem;
+    border: none;
+    box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,.175);
+    animation: dropdown-fade-in 0.3s ease-out;
+    padding-top: 0;
+    padding-bottom: 0;
+    min-width: 250px;
+    overflow: hidden;
+}
+
+/* Header di dalam dropdown */
+.dropdown-header-custom {
+    padding: 1rem;
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 0.75rem; /* Beri jarak bawah */
+}
+
+.profile-img-dropdown {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 0.5rem;
+}
+
+.dropdown-header-custom h6 {
+    margin-bottom: 0.1rem; /* Kurangi jarak bawah nama */
+    font-weight: 600;
+    color: #212529;
+}
+
+/* Style untuk email */
+.dropdown-header-custom small {
+    font-size: 0.85rem;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Jika email terlalu panjang */
+    white-space: nowrap;
+    padding: 0 1rem; 
+}
+
+/* Item link di dropdown (Profil, Riwayat, dll) */
+.dropdown-item {
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.2s ease-out, color 0.2s ease-out;
+    font-weight: 500; 
+    color: #343a40;
+}
+
+/* Ikon di dalam dropdown item */
+.dropdown-item i {
+    font-size: 1.2rem; /* Ikon sedikit lebih besar */
+    transition: transform 0.2s ease-out;
+    width: 30px; /* Beri ruang yang konsisten */
+    text-align: center;
+    margin-right: 0.5rem; /* Jarak ikon ke teks */
+    color: #6c757d; /* Warna ikon abu-abu */
+}
+
+.dropdown-item:hover {
+    background-color: #e9ecef;
+    color: #000;
+}
+
+.dropdown-item:hover i {
+    transform: scale(1.1);
+    color: #000; /* Ikon ikut berubah warna */
+}
+
+/* Ikon logout juga merah */
+.dropdown-item.text-danger,
+.dropdown-item.text-danger i {
+    color: #dc3545 !important; 
+}
+
+.dropdown-item.text-danger:hover {
+    background-color: #f8d7da;
+    color: #721c24 !important;
+}
+
+.dropdown-item.text-danger:hover i {
+    color: #721c24 !important;
+}
+
+.dropdown-divider { margin: 0; }
+
+@keyframes dropdown-fade-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* --- AKHIR CSS DROPDOWN PROFILE --- */
+
+
+/* --- CSS HALAMAN HOME (Carousel, Footer, Dll) --- */
+.carousel-container {
+  width: 100%;
+  max-width: 1200px; 
+  margin: auto;
+  overflow: hidden;
+  border-radius: 15px; 
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+}
+.carousel-item { aspect-ratio: 16 / 9; }
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+}
+.footer-links a { text-decoration: none; transition: color 0.2s ease-in-out; }
+.footer-links a:hover { color: #adb5bd !important; }
+.social-icons a { border-radius: 50%; width: 40px; height: 40px; display: inline-flex; justify-content: center; align-items: center; transition: all 0.3s ease; }
+.social-icons a:hover { transform: translateY(-3px); box-shadow: 0 4px 8px rgba(255,255,255,0.2); }
+
+/* --- CSS UNTUK GAMBAR DI MODAL KERANJANG --- */
+#addToCartModal .product-info img#modal-product-img { /* Lebih spesifik */
+    width: 100px;      /* Atur lebar tetap */
+    height: 100px;     /* Atur tinggi tetap */
+    object-fit: cover; /* Pastikan gambar terpotong rapi, tidak penyet */
+    border-radius: 0.75rem; /* Sudut membulat */
+    flex-shrink: 0; /* Mencegah gambar menyusut jika teks panjang */
+}
+
+/* --- CSS UNTUK GAMBAR DI TOAST NOTIFIKASI --- */
+.toast-body .toast-img {
+    width: 60px;       /* Atur lebar tetap */
+    height: 60px;      /* Atur tinggi tetap */
+    object-fit: cover; /* Pastikan gambar terpotong rapi */
+    border-radius: 0.5rem; /* Sudut membulat */
+    flex-shrink: 0; /* Mencegah gambar menyusut */
+}
